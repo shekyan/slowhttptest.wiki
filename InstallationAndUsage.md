@@ -15,10 +15,10 @@ $ sudo make install
 Where PREFIX must be replaced with the absolute path where slowhttptest tool should be installed.
 
 You need libssl-dev to be installed to successfully compile the tool. Most systems would have it.
-On OS X, run `brew link openssl --force`, if g++ fails to locate `ssl.h`, run `xcode-select --install`.
+On OS X, run `brew install openssl && brew link openssl --force`, if g++ fails to locate `ssl.h`, run `xcode-select --install`.
 
 Alternatively
-### Mac OS X ###
+### MacOS ###
 Using Homebrew: `brew update && brew install slowhttptest`
 ### Linux ###
 Try your favorite package manager, some of them are aware of slowhttptest.
