@@ -17,6 +17,16 @@ Where PREFIX must be replaced with the absolute path where slowhttptest tool sho
 You need libssl-dev to be installed to successfully compile the tool. Most systems would have it.
 On OS X, run `brew install openssl && brew link openssl --force`, if g++ fails to locate `ssl.h`, run `xcode-select --install`.
 
+### Running slowhttptest in Docker ###
+The included Dockerfile allows you to build slowhttptest in a containerized Docker environment to avoid polluting your system with development dependencies.  You can also use the Docker container for deploying slowhttptest to Kubernetes (Job), Mesos/DCOS (Task), Docker Swarm, etc... if that suites your needs.
+
+1. Build the docker container: `docker build -t slowhttptest:latest .`
+2. Run the docker container: `docker run slowhttptest:latest <slowhttptest args>`
+
+If you make changes to the source, just re-run the steps and the changes will generate a new container with the updated binary inside the container.
+
+If you don't want to run "docker run" over and over... you can get an interactive shell: `docker run -ti --entrypoint sh slowhttptest:latest` then run `slowhttptest` (it's in the path).
+
 Alternatively
 ### MacOS ###
 Using Homebrew: `brew update && brew install slowhttptest`
