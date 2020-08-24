@@ -94,6 +94,7 @@ Full list of configurable options is the following:
 |-f content-type|value of Content-type header|
 |-g|generate statistics in CSV and HTML formats, pattern is slow\_xxx.csv/html, where xxx is the time and date|
 |-i seconds|interval between follow up data in seconds, per connection|
+|-j cookies|value of Cookie header (ex.: -j "user_id=1001; timeout=9000")|      
 |-k pipeline factor|number of times to repeat the request in the same connection for slow read test if server supports HTTP pipe-lining.|
 |-l seconds|test duration in seconds|
 |-m accept|value of Accept header|
