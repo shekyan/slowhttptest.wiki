@@ -33,6 +33,17 @@ Using Homebrew: `brew update && brew install slowhttptest`
 ### Linux ###
 Try your favorite package manager, some of them are aware of slowhttptest.
 
+### Client certificates ###
+
+For targets that require mutual TLS, point `SSL_CERT` and `SSL_KEY` at PEM
+files before running:
+
+```
+$ SSL_CERT=client.pem SSL_KEY=client.key slowhttptest -u https://host.example.com/ -H
+```
+
+Both must be set; setting only one is an error.
+
 ## Usage ##
 
 Tool works out-of-the-box with default parameters, which are harmless and most likely will not cause a Denial of Service. Type
@@ -94,6 +105,7 @@ Full list of configurable options is the following:
 |-f content-type|value of Content-type header|
 |-g|generate statistics in CSV and HTML formats, pattern is slow\_xxx.csv/html, where xxx is the time and date|
 |-i seconds|interval between follow up data in seconds, per connection|
+|-1 header|extra HTTP header, may be given more than once (ex.: -1 "Authorization: Bearer abc")|
 |-j cookies|value of Cookie header (ex.: -j "user_id=1001; timeout=9000")|      
 |-k pipeline factor|number of times to repeat the request in the same connection for slow read test if server supports HTTP pipe-lining.|
 |-l seconds|test duration in seconds|
@@ -113,12 +125,12 @@ Full list of configurable options is the following:
 
 Example of usage in slow message body mode:
 ```
-./slowhttptest -c 1000 -B -g -o my_body_stats -i 110 -r 200 -s 8192 -t FAKEVERB -u https://myseceureserver/resources/loginform.html -x 10 -p 3
+./slowhttptest -c 1000 -B -g -o my_body_stats -i 110 -r 200 -s 8192 -t FAKEVERB -u https://mysecureserver/resources/loginform.html -x 10 -p 3
 ```
 
 Example of usage in slowloris mode:
 ```
-./slowhttptest -c 1000 -H -g -o my_header_stats -i 10 -r 200 -t GET -u https://myseceureserver/resources/index.html -x 24 -p 3
+./slowhttptest -c 1000 -H -g -o my_header_stats -i 10 -r 200 -t GET -u https://mysecureserver/resources/index.html -x 24 -p 3
 ```
 
 Example of usage in slow read mode with probing through proxy at x.x.x.x:8080 to have website availability from IP different than yours:
@@ -134,7 +146,7 @@ Depends on verbosity level, output can be either as simple as heartbeat message 
 
 Here is a sample screenshot of generated HTML page
 
-![https://lh5.googleusercontent.com/-vU4CrGXWOKQ/ToEhHQXKP0I/AAAAAAAAA6g/7GV2rnidAVI/s800/nginx_new.png](https://lh5.googleusercontent.com/-vU4CrGXWOKQ/ToEhHQXKP0I/AAAAAAAAA6g/7GV2rnidAVI/s800/nginx_new.png)
+![Sample generated HTML report: connection counts over time with the intervals when the server was unavailable](https://lh5.googleusercontent.com/-vU4CrGXWOKQ/ToEhHQXKP0I/AAAAAAAAA6g/7GV2rnidAVI/s800/nginx_new.png)
 
 
 that contains graphically represented connections states and server availability intervals, and gives the picture on how particular server behaves under specific load within given time frame.

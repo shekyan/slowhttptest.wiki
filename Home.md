@@ -2,7 +2,7 @@
 
 Moved here from **[Google Code](https://code.google.com/p/slowhttptest/)**.
 
-Application Layer DoS attacks, such as **[slowloris](http://ha.ckers.org/slowloris/)**, **[Slow HTTP POST](http://www.darkreading.com/vulnerability-management/167901026/security/attacks-breaches/228000532/index.html)**, **[Slow Read attack](https://community.qualys.com/blogs/securitylabs/2012/01/05/slow-read)** (based on TCP persist timer exploit) by draining concurrent connections pool, as well as **[[Apache Range Header attack|ApacheRangeTest]]** by causing very significant memory and CPU usage on the server.
+Application Layer DoS attacks, such as **[slowloris](https://web.archive.org/web/20150426/http://ha.ckers.org/slowloris/)**, **[Slow HTTP POST](https://web.archive.org/web/20130122/http://www.darkreading.com/vulnerability-management/167901026/security/attacks-breaches/228000532/index.html)**, **[Slow Read attack](https://community.qualys.com/blogs/securitylabs/2012/01/05/slow-read)** (based on TCP persist timer exploit) by draining concurrent connections pool, as well as **[[Apache Range Header attack|ApacheRangeTest]]** by causing very significant memory and CPU usage on the server.
 
 
 Slowloris and Slow HTTP POST DoS attacks rely on the fact that the HTTP protocol, by design, requires requests to be completely received by the server before they are processed. If an HTTP request is not complete, or if the transfer rate is very low, the server keeps its resources busy waiting for the rest of the data. If the server keeps too many resources busy, this creates a denial of service. This tool is sending partial HTTP requests, trying to get denial of service from target HTTP server.
@@ -12,11 +12,26 @@ Slowloris and Slow HTTP POST DoS attacks rely on the fact that the HTTP protocol
 
 [[Installation and usage examples|InstallationAndUsage]]
 
-[How I knocked down 30 servers using slowhttptest](http://blog.shekyan.com/2012/01/how-i-knocked-down-30-servers-from-one-laptop.html)
+## slowhttptest-ng — the C++17 rewrite (beta) ##
 
-[Slow Read DoS attack explained](http://blog.shekyan.com/2012/01/are-you-ready-for-slow-reading.html)
+`slowhttptest-ng` is a rewrite of this tool. It installs **alongside** the
+existing binary: nothing is renamed, and `slowhttptest` still means the tool
+described on this wiki.
 
-[Test results of popular HTTP servers](http://blog.shekyan.com/2011/09/testing-web-servers-for-slow-http-attacks.html)
+It adds HTTP/2 attacks — slow read over h2 (CVE-2019-9517), rapid reset
+(CVE-2023-44487) and the CONTINUATION flood — and reports a verdict on whether
+service was actually denied rather than a count of held sockets.
+
+    docker run --rm --entrypoint slowhttptest-ng shekyan/slowhttptest:ng -u https://target/ -c 1000 -H
+
+See the [v2.0.0-beta1 release notes](https://github.com/shekyan/slowhttptest/releases/tag/v2.0.0-beta1)
+and `ng/README.md` in the repository. Feedback is what the beta is for.
+
+[How I knocked down 30 servers using slowhttptest](https://web.archive.org/web/20180106/http://blog.shekyan.com/2012/01/how-i-knocked-down-30-servers-from-one-laptop.html)
+
+[Slow Read DoS attack explained](https://web.archive.org/web/20260609/http://blog.shekyan.com/2012/01/are-you-ready-for-slow-reading.html)
+
+[Test results of popular HTTP servers](https://web.archive.org/web/20180106/http://blog.shekyan.com/2011/09/testing-web-servers-for-slow-http-attacks.html)
 
 [How to protect against slow HTTP DoS attacks](http://blog.shekyan.com/2011/11/how-to-protect-against-slow-http-attacks.html)
 
@@ -30,13 +45,34 @@ Some links to the media coverage, for historical purposes:
 
 [ArsTechnica](http://arstechnica.com/business/2012/01/new-slow-motion-dos-attack-just-a-few-pcs-little-fear-of-detection/)
 [The Verge](http://www.theverge.com/2012/1/7/2688675/new-denial-of-service-vulnerability-detailed-doesnt-require-many-pcs)
-[TechWorld](http://news.techworld.com/security/3328184/invisible-dos-attack-devised-by-white-hat-hacker/)
-[DarkReading](http://www.darkreading.com/advanced-threats/167901091/security/attacks-breaches/232301367/new-denial-of-service-attack-cripples-web-servers-by-reading-slowly.html)
+[DarkReading](https://web.archive.org/web/20130328/http://www.darkreading.com/advanced-threats/167901091/security/attacks-breaches/232301367/new-denial-of-service-attack-cripples-web-servers-by-reading-slowly.html)
+
+## 28 August 2026 ##
+
+Version 1.10.0, the first release since 2022, and `slowhttptest-ng` 2.0.0-beta1
+alongside it. 1.10.0 ships mTLS support via `SSL_CERT`/`SSL_KEY` and custom
+request headers via `-1`, both of which had been sitting on master unreleased.
+
+## 10 July 2022 ##
+
+Version 1.9.0, adding SNI support.
+
+## 24 August 2020 ##
+
+Version 1.8.2.
+
+## 1 November 2019 ##
+
+Version 1.8.1, following 1.8 three days earlier.
+
+## 30 June 2016 ##
+
+Version 1.7.
 
 ## 25 November 2013 ##
 
 SlowHTTPTest version1.6 is out. Thanks to Comcast for not having Internet for two days, managed to do a lot of things. This release includes all the small bug fixes that were sitting in SVN for over a year, usability improvements and better reporting. Check it out and leave some feedback!
-[Blog post with changes and hints](http://blog.shekyan.com/2013/11/slowhttptest-v16-is-out.html)
+[Blog post with changes and hints](https://web.archive.org/web/20171107/http://blog.shekyan.com/2013/11/slowhttptest-v16-is-out.html)
 
 ## 7 September 2012 ##
 
@@ -61,7 +97,7 @@ Released version 1.2. The major new feature is the indicator of HTTP server's av
 
 Charts now show intervals when server was not available:
 
-![![](https://lh5.googleusercontent.com/-vU4CrGXWOKQ/ToEhHQXKP0I/AAAAAAAAA6g/7GV2rnidAVI/s400/nginx_new.png)](https://lh5.googleusercontent.com/-vU4CrGXWOKQ/ToEhHQXKP0I/AAAAAAAAA6g/7GV2rnidAVI/s800/nginx_new.png)
+![Availability chart showing intervals when the server was unreachable](https://lh5.googleusercontent.com/-vU4CrGXWOKQ/ToEhHQXKP0I/AAAAAAAAA6g/7GV2rnidAVI/s800/nginx_new.png)
 
 ## 27 August 2011 ##
 
