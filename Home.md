@@ -2,7 +2,7 @@
 
 Moved here from **[Google Code](https://code.google.com/p/slowhttptest/)**.
 
-Application Layer DoS attacks, such as **[slowloris](https://web.archive.org/web/20150426/http://ha.ckers.org/slowloris/)**, **[Slow HTTP POST](https://web.archive.org/web/20130122/http://www.darkreading.com/vulnerability-management/167901026/security/attacks-breaches/228000532/index.html)**, **[Slow Read attack](https://community.qualys.com/blogs/securitylabs/2012/01/05/slow-read)** (based on TCP persist timer exploit) by draining concurrent connections pool, as well as **[[Apache Range Header attack|ApacheRangeTest]]** by causing very significant memory and CPU usage on the server.
+Application Layer DoS attacks, such as **[slowloris](https://web.archive.org/web/20150426/http://ha.ckers.org/slowloris/)**, **[Slow HTTP POST](https://web.archive.org/web/20130122/http://www.darkreading.com/vulnerability-management/167901026/security/attacks-breaches/228000532/index.html)**, **[Slow Read attack](https://blog.qualys.com/vulnerabilities-threat-research/2012/01/05/slow-read)** (based on TCP persist timer exploit) by draining concurrent connections pool, as well as **[[Apache Range Header attack|ApacheRangeTest]]** by causing very significant memory and CPU usage on the server.
 
 
 Slowloris and Slow HTTP POST DoS attacks rely on the fact that the HTTP protocol, by design, requires requests to be completely received by the server before they are processed. If an HTTP request is not complete, or if the transfer rate is very low, the server keeps its resources busy waiting for the rest of the data. If the server keeps too many resources busy, this creates a denial of service. This tool is sending partial HTTP requests, trying to get denial of service from target HTTP server.
